@@ -1,4 +1,4 @@
-import { apiRequest, type ApiResponse } from './apiClient';
+import { apiRequest, setCsrfToken, type ApiResponse } from './apiClient';
 import { getCachedUser, setCachedUser, isSessionChecked, clearSession } from './sessionState';
 
 export type AuthUser = {
@@ -53,15 +53,23 @@ export async function login(email: string, senha: string, lembrar = false): Prom
     method: 'POST',
     body: { email, senha, lembrar }
   });
+  const csrfToken = (response as unknown as { csrfToken?: string }).csrfToken;
+  if (csrfToken) {
+    setCsrfToken(csrfToken);
+  }
   setCachedUser(response.data);
   return response.data;
 }
 
 export async function alterarSenhaObrigatoria(senhaAtual: string, novaSenha: string): Promise<void> {
-  await apiRequest<ApiResponse<unknown>>('/auth/alterar-senha', {
+  const response = await apiRequest<ApiResponse<AuthUser>>('/auth/alterar-senha', {
     method: 'POST',
     body: { senhaAtual, novaSenha }
   });
+  const csrfToken = (response as unknown as { csrfToken?: string }).csrfToken;
+  if (csrfToken) {
+    setCsrfToken(csrfToken);
+  }
 }
 
 // Auto-cadastro (tela de login) -- so funciona se o backend tiver SIGNUP_CODE

@@ -65,6 +65,11 @@ class Config:
     # Pra onde redirecionar de volta depois do callback do Google (a SPA do frontend, nao o backend).
     FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 
+    # Segunda pagina de Frontend (ex.: area de administracao da plataforma),
+    # separada do FRONTEND_URL principal. Usada tambem para o CORS.
+    # Vazia desliga o dominio; em producao deve ser uma URL HTTPS absoluta.
+    FRONTEND_URL2 = os.getenv('FRONTEND_URL2', '')
+
     # Checkout/cadastro-empresa hospedados em dominio proprio (Cloudflare Pages),
     # separado do app principal. Vazio = CORS nao libera dominio extra nenhum.
     MARKETING_URL = os.getenv('MARKETING_URL', '')

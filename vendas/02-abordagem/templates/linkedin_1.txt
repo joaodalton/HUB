@@ -1,0 +1,5 @@
+{{saudacao}} obrigado por aceitar.
+
+Só para contextualizar: o HUB organiza clientes, UCs, usinas, rateio e cobrança em um painel só. O que eu estou oferecendo é um diagnóstico de 20 min da operação — você me conta como funciona hoje e eu devolvo o que está solto e o que dá para automatizar. No fim, se fizer sentido, mostro o HUB; se não, você fica com o retrato.
+
+Faz sentido para a {{empresa}}? Se sim, me diz dois horários que eu me ajusto.

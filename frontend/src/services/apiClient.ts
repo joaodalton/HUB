@@ -8,6 +8,13 @@ type RequestOptions = Omit<RequestInit, 'body'> & {
 const CSRF_COOKIE_NAME = 'hub_csrf';
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
+let cachedCsrfToken: string | null = sessionStorage.getItem('hub_csrf_token');
+
+export function setCsrfToken(token: string): void {
+  cachedCsrfToken = token;
+  sessionStorage.setItem('hub_csrf_token', token);
+}
+
 export class ApiRequestError extends Error {
   constructor(public readonly status: number, message: string, public readonly code?: string, public readonly details?: unknown) {
     super(message);
@@ -23,8 +30,15 @@ function readCsrfCookie(): string | null {
 function buildCsrfHeader(method: string | undefined): HeadersInit {
   const normalizedMethod = (method ?? 'GET').toUpperCase();
   if (!MUTATING_METHODS.has(normalizedMethod)) return {};
+  if (cachedCsrfToken) {
+    return { 'X-CSRF-Token': cachedCsrfToken };
+  }
   const csrfToken = readCsrfCookie();
-  return csrfToken ? { 'X-CSRF-Token': csrfToken } : {};
+  if (csrfToken) {
+    cachedCsrfToken = csrfToken;
+    return { 'X-CSRF-Token': csrfToken };
+  }
+  return {};
 }
 
 function buildJsonHeaders(method: string | undefined, extra?: HeadersInit): HeadersInit {

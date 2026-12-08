@@ -100,6 +100,8 @@ def create_app() -> Flask:
     from models.crm_lead import CrmLead  # type: ignore
 
     cors_origins = [Config.FRONTEND_URL]
+    if Config.FRONTEND_URL2 and Config.FRONTEND_URL2 not in cors_origins:
+        cors_origins.append(Config.FRONTEND_URL2)
     if Config.MARKETING_URL and Config.MARKETING_URL not in cors_origins:
         cors_origins.append(Config.MARKETING_URL)
     if Config.DEBUG:

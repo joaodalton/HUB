@@ -105,7 +105,7 @@ def decode_token(token: str) -> dict | None:
         return None
 
 
-def set_auth_cookies(response, token: str, remember: bool = False) -> None:
+def set_auth_cookies(response, token: str, remember: bool = False, csrf_token: str | None = None) -> str:
     is_prod = not Config.DEBUG
 
     # remember=False -> nao manda max_age nenhum -- vira "session cookie" de
@@ -115,14 +115,17 @@ def set_auth_cookies(response, token: str, remember: bool = False) -> None:
     # -- nao faz sentido o cookie durar mais que o token seria valido de qualquer jeito.
     cookie_max_age = TOKEN_MAX_AGE_SECONDS if remember else None
 
+    csrf_token = csrf_token or secrets.token_urlsafe(32)
     response.set_cookie(
         COOKIE_NAME, token, httponly=True, secure=is_prod,
         samesite='None' if is_prod else 'Lax', max_age=cookie_max_age, path='/'
     )
     response.set_cookie(
-        CSRF_COOKIE_NAME, secrets.token_urlsafe(32), httponly=False, secure=is_prod,
+        CSRF_COOKIE_NAME, csrf_token, httponly=False, secure=is_prod,
         samesite='None' if is_prod else 'Lax', max_age=cookie_max_age, path='/'
     )
+
+    return csrf_token
 
 
 def clear_auth_cookies(response) -> None:

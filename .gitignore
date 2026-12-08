@@ -125,3 +125,9 @@ backend/tests/fixtures/invoices/copel/*
 .worktrees/
 
 cloudflare/**/node_modules/
+
+# Clone local da ferramenta ECC: repositório próprio, não faz parte do produto.
+ecc/
+
+# PDF gerado por build_pdf*.py (o script é fonte, o PDF é artefato).
+HUB_apresentação.pdf

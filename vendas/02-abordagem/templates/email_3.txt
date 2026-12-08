@@ -1,0 +1,13 @@
+Assunto: Fecho o contato por aqui?
+
+{{saudacao}}
+
+Não quero ocupar sua caixa. Se o tema não estiver na pauta deste trimestre, tudo bem — responde "não agora" e eu paro.
+
+Se estiver, o diagnóstico de 20 min continua de pé. E se preferir, respondo por aqui com as 5 perguntas e você decide depois.
+
+{{seu_nome}}
+{{seu_cargo}} · HUB
+{{seu_whatsapp}} · {{seu_email}}
+
+Se não quiser receber outros contatos, responda "remover".

@@ -1,0 +1,2 @@
+cnpj;razao_social;nome_fantasia;municipio;uf;cnae_principal;porte;usinas_estimadas;ucs_estimadas;faz_rateio;decisor_nome;decisor_cargo;linkedin;email;telefone;fonte;status;ultimo_contato;proximo_passo;observacoes
+00.000.000/0001-00;EXEMPLO — apagar esta linha;EXEMPLO;Curitiba;PR;3511501;ME;3;120;sim;Nome do decisor;Sócio;https://www.linkedin.com/in/exemplo/;exemplo@exemplo.com;+55 41 90000-0000;planilha;novo;;;apagar antes de usar

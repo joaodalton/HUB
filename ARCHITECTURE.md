@@ -13,6 +13,7 @@ graph TD
     models_category["models.category"]
     models_client["models.client"]
     models_consumer_unit["models.consumer_unit"]
+    models_crm_lead["models.crm_lead"]
     models_document["models.document"]
     models_drive_item["models.drive_item"]
     models_email_template["models.email_template"]
@@ -53,6 +54,7 @@ graph TD
     routes_billing_pdf_lab_routes["routes.billing_pdf_lab_routes"]
     routes_category_routes["routes.category_routes"]
     routes_client_routes["routes.client_routes"]
+    routes_crm_lead_routes["routes.crm_lead_routes"]
     routes_dashboard_routes["routes.dashboard_routes"]
     routes_document_routes["routes.document_routes"]
     routes_drive_routes["routes.drive_routes"]
@@ -99,6 +101,8 @@ graph TD
     services_client_service["services.client_service"]
     services_commercial_deduction_resolver["services.commercial_deduction_resolver"]
     services_commercial_tariff_selector["services.commercial_tariff_selector"]
+    services_crm_piperun_client["services.crm.piperun_client"]
+    services_crm_lead_service["services.crm_lead_service"]
     services_dashboard_service["services.dashboard_service"]
     services_document_service["services.document_service"]
     services_document_tariff_resolver["services.document_tariff_resolver"]
@@ -124,6 +128,7 @@ graph TD
     services_invoice_parsers_extraction["services.invoice_parsers.extraction"]
     services_invoice_parsers_registry["services.invoice_parsers.registry"]
     services_invoice_parsers_schemas["services.invoice_parsers.schemas"]
+    services_invoice_problems["services.invoice_problems"]
     services_invoice_validation_service["services.invoice_validation_service"]
     services_log_service["services.log_service"]
     services_message_template_service["services.message_template_service"]
@@ -177,6 +182,7 @@ graph TD
   app --> models_category
   app --> models_client
   app --> models_consumer_unit
+  app --> models_crm_lead
   app --> models_document
   app --> models_email_template
   app --> models_empresa
@@ -208,6 +214,7 @@ graph TD
   app --> routes_billing_pdf_lab_routes
   app --> routes_category_routes
   app --> routes_client_routes
+  app --> routes_crm_lead_routes
   app --> routes_dashboard_routes
   app --> routes_document_routes
   app --> routes_drive_routes
@@ -246,6 +253,7 @@ graph TD
   models_category --> extensions
   models_client --> extensions
   models_consumer_unit --> extensions
+  models_crm_lead --> extensions
   models_document --> extensions
   models_email_template --> extensions
   models_empresa --> extensions
@@ -282,6 +290,7 @@ graph TD
   routes_api_credential_routes --> extensions
   routes_api_credential_routes --> services_api_credential_service
   routes_api_credential_routes --> services_asaas_client
+  routes_api_credential_routes --> services_crm_piperun_client
   routes_api_credential_routes --> services_permission_service
   routes_api_credential_routes --> utils_api_response
   routes_auth_routes --> extensions
@@ -302,8 +311,10 @@ graph TD
   routes_billing_calculation_routes --> routes_client_routes
   routes_billing_calculation_routes --> services_asaas_client
   routes_billing_calculation_routes --> services_billing_calculation_service
+  routes_billing_calculation_routes --> services_fatura_concessionaria_upload_service
   routes_billing_calculation_routes --> services_fatura_service
   routes_billing_calculation_routes --> services_invoice_document_service
+  routes_billing_calculation_routes --> services_invoice_problems
   routes_billing_calculation_routes --> services_object_storage
   routes_billing_calculation_routes --> services_permission_service
   routes_billing_calculation_routes --> utils_api_response
@@ -320,6 +331,11 @@ graph TD
   routes_client_routes --> services_permission_service
   routes_client_routes --> utils_api_response
   routes_client_routes --> utils_pagination
+  routes_crm_lead_routes --> extensions
+  routes_crm_lead_routes --> services
+  routes_crm_lead_routes --> services_crm_piperun_client
+  routes_crm_lead_routes --> services_permission_service
+  routes_crm_lead_routes --> utils_api_response
   routes_dashboard_routes --> services_dashboard_service
   routes_dashboard_routes --> services_permission_service
   routes_dashboard_routes --> utils_api_response
@@ -440,6 +456,7 @@ graph TD
   services_api_credential_service --> models_api_credential
   services_api_credential_service --> models_log_entry
   services_api_credential_service --> services_asaas_client
+  services_api_credential_service --> services_crm_piperun_client
   services_api_credential_service --> services_log_service
   services_api_credential_service --> utils_crypto
   services_asaas_client --> config
@@ -525,6 +542,10 @@ graph TD
   services_commercial_tariff_selector --> services_billing_calculation_contracts
   services_commercial_tariff_selector --> services_document_tariff_resolver
   services_commercial_tariff_selector --> services_invoice_normalization_service
+  services_crm_lead_service --> extensions
+  services_crm_lead_service --> models_api_credential
+  services_crm_lead_service --> models_crm_lead
+  services_crm_lead_service --> services_crm_piperun_client
   services_dashboard_service --> extensions
   services_dashboard_service --> models_client
   services_dashboard_service --> models_consumer_unit
@@ -603,10 +624,13 @@ graph TD
   services_fatura_concessionaria_upload_service --> models_document
   services_fatura_concessionaria_upload_service --> models_fatura_concessionaria
   services_fatura_concessionaria_upload_service --> models_pendencia
+  services_fatura_concessionaria_upload_service --> services_billing_calculation_service
   services_fatura_concessionaria_upload_service --> services_fatura_processing_service
+  services_fatura_concessionaria_upload_service --> services_invoice_document_service
   services_fatura_concessionaria_upload_service --> services_invoice_parsers_extraction
   services_fatura_concessionaria_upload_service --> services_invoice_parsers_registry
   services_fatura_concessionaria_upload_service --> services_invoice_parsers_schemas
+  services_fatura_concessionaria_upload_service --> services_invoice_problems
   services_fatura_concessionaria_upload_service --> services_object_storage
   services_fatura_concessionaria_upload_service --> services_uc_code
   services_fatura_processing_service --> extensions
@@ -623,7 +647,6 @@ graph TD
   services_fatura_processing_service --> services_invoice_validation_service
   services_fatura_processing_service --> services_uc_code
   services_fatura_service --> extensions
-  services_fatura_service --> models_calculo_cobranca
   services_fatura_service --> models_client
   services_fatura_service --> models_consumer_unit
   services_fatura_service --> models_fatura
@@ -631,14 +654,20 @@ graph TD
   services_fatura_service --> models_user
   services_fatura_service --> services_asaas_client
   services_fatura_service --> services_asaas_status
+  services_fatura_service --> services_billing_calculation_service
   services_fatura_service --> services_email_service
+  services_fatura_service --> services_invoice_document_service
   services_fatura_service --> services_log_service
   services_fatura_service --> services_permission_service
   services_financeiro_service --> extensions
+  services_financeiro_service --> models_calculo_cobranca
+  services_financeiro_service --> models_consumer_unit
   services_financeiro_service --> models_fatura
   services_financeiro_service --> models_fatura_concessionaria
   services_financeiro_service --> models_pendencia
   services_financeiro_service --> models_plant
+  services_financeiro_service --> services_billing_calculation_service
+  services_financeiro_service --> services_fatura_service
   services_fio_b_resolver --> services_invoice_compensation
   services_fio_b_resolver --> services_invoice_normalization_service
   services_fio_b_resolver --> services_invoice_parsers_schemas
@@ -677,9 +706,9 @@ graph TD
   services_invitation_service --> utils_auth
   services_invoice_compensation --> services_invoice_parsers_schemas
   services_invoice_document_service --> extensions
-  services_invoice_document_service --> models_calculo_cobranca
   services_invoice_document_service --> models_client
   services_invoice_document_service --> models_document
+  services_invoice_document_service --> models_fatura
   services_invoice_document_service --> models_fatura_concessionaria
   services_invoice_document_service --> models_pendencia
   services_invoice_document_service --> services_document_service
@@ -875,6 +904,7 @@ graph TD
     components_IconStatCard["components/IconStatCard"]
     components_ImportacoesModal["components/ImportacoesModal"]
     components_IntegrationCard["components/IntegrationCard"]
+    components_InvoiceImportButton["components/InvoiceImportButton"]
     components_LanguageSwitcher["components/LanguageSwitcher"]
     components_Loading["components/Loading"]
     components_LogoMark["components/LogoMark"]
@@ -909,8 +939,11 @@ graph TD
     pages_AgendaPage["pages/AgendaPage"]
     pages_BillingRuleEditorPage["pages/BillingRuleEditorPage"]
     pages_BillingRulesPage["pages/BillingRulesPage"]
+    pages_CadastroEmpresaPage["pages/CadastroEmpresaPage"]
     pages_ChangePasswordPage["pages/ChangePasswordPage"]
+    pages_CheckoutPage["pages/CheckoutPage"]
     pages_ClientsPage["pages/ClientsPage"]
+    pages_CrmLeadsPage["pages/CrmLeadsPage"]
     pages_DashboardPage["pages/DashboardPage"]
     pages_DocumentsPage["pages/DocumentsPage"]
     pages_EmpresasPage["pages/EmpresasPage"]
@@ -930,9 +963,9 @@ graph TD
     pages_TemplatesPage["pages/TemplatesPage"]
     pages_UcsPage["pages/UcsPage"]
     pages_UsersPage["pages/UsersPage"]
-    pages_faturasCreateModal["pages/faturasCreateModal"]
     pages_faturasInvoiceActions["pages/faturasInvoiceActions"]
     pages_faturasInvoiceDetail["pages/faturasInvoiceDetail"]
+    pages_financeiroBoletoPanel["pages/financeiroBoletoPanel"]
     pages_pendencias_PendenciasDetailPanel["pages/pendencias/PendenciasDetailPanel"]
     pages_pendencias_PendenciasEditorModal["pages/pendencias/PendenciasEditorModal"]
     pages_pendencias_PendenciasListView["pages/pendencias/PendenciasListView"]
@@ -965,6 +998,7 @@ graph TD
     services_clientsService["services/clientsService"]
     services_colorUtils["services/colorUtils"]
     services_config["services/config"]
+    services_crmLeadService["services/crmLeadService"]
     services_dashboardService["services/dashboardService"]
     services_documentRules["services/documentRules"]
     services_documentsService["services/documentsService"]
@@ -981,6 +1015,7 @@ graph TD
     services_logsService["services/logsService"]
     services_messageTemplatesService["services/messageTemplatesService"]
     services_passwordResetService["services/passwordResetService"]
+    services_pedidoPlanoService["services/pedidoPlanoService"]
     services_pendenciaCategoriasService["services/pendenciaCategoriasService"]
     services_pendenciasService["services/pendenciasService"]
     services_plantService["services/plantService"]
@@ -990,6 +1025,7 @@ graph TD
     services_regulatoryTariffsService["services/regulatoryTariffsService"]
     services_reportsService["services/reportsService"]
     services_router["services/router"]
+    services_sessionState["services/sessionState"]
     services_settingsService["services/settingsService"]
     services_themeService["services/themeService"]
     services_ucsService["services/ucsService"]
@@ -1024,8 +1060,6 @@ graph TD
   components_ClientDocumentsPanel --> services_i18nService
   components_ConcessionariaInvoicesPanel --> components_DataTable
   components_ConcessionariaInvoicesPanel --> components_FaturasUi
-  components_ConcessionariaInvoicesPanel --> components_Icon
-  components_ConcessionariaInvoicesPanel --> hooks_useToast
   components_ConcessionariaInvoicesPanel --> services_authService
   components_ConcessionariaInvoicesPanel --> services_billingCalculationsService
   components_ConcessionariaInvoicesPanel --> services_clientsService
@@ -1057,10 +1091,12 @@ graph TD
   components_EditCompanyModal --> services_empresaService
   components_EditCompanyModal --> services_i18nService
   components_ErrorBoundary --> components_Toast
-  components_FaturasUi --> components_Modal
   components_FaturasUi --> components_StatusBadge
+  components_FaturasUi --> services_authService
+  components_FaturasUi --> services_billingCalculationsService
   components_FaturasUi --> services_faturasService
   components_FaturasUi --> services_i18nService
+  components_Header --> components_InvoiceImportButton
   components_Header --> components_LanguageSwitcher
   components_Header --> components_ThemeToggle
   components_IconStatCard --> components_Icon
@@ -1068,6 +1104,13 @@ graph TD
   components_ImportacoesModal --> pages_ImportacoesPage
   components_ImportacoesModal --> services_i18nService
   components_IntegrationCard --> components_BrandLogo
+  components_InvoiceImportButton --> components_Icon
+  components_InvoiceImportButton --> components_Modal
+  components_InvoiceImportButton --> hooks_useToast
+  components_InvoiceImportButton --> services_apiClient
+  components_InvoiceImportButton --> services_authService
+  components_InvoiceImportButton --> services_billingCalculationsService
+  components_InvoiceImportButton --> services_i18nService
   components_LanguageSwitcher --> components_Tooltip
   components_LanguageSwitcher --> services_i18nService
   components_Modal --> services_i18nService
@@ -1114,6 +1157,7 @@ graph TD
   components_UcCard --> services_ucsService
   components_UiState --> services_i18nService
   components_cadastroFields --> services_i18nService
+  components_formFields --> services_i18nService
   hooks_useGlobalLoading --> components_Loading
   hooks_useToast --> components_Toast
   layouts_BaseLayout --> components_Header
@@ -1148,9 +1192,16 @@ graph TD
   pages_BillingRulesPage --> services_authService
   pages_BillingRulesPage --> services_billingRulesService
   pages_BillingRulesPage --> services_i18nService
+  pages_CadastroEmpresaPage --> components_Icon
+  pages_CadastroEmpresaPage --> services_i18nService
+  pages_CadastroEmpresaPage --> services_pedidoPlanoService
   pages_ChangePasswordPage --> components_Icon
   pages_ChangePasswordPage --> services_authService
   pages_ChangePasswordPage --> services_i18nService
+  pages_CheckoutPage --> components_Icon
+  pages_CheckoutPage --> components_LogoMark
+  pages_CheckoutPage --> services_i18nService
+  pages_CheckoutPage --> services_pedidoPlanoService
   pages_ClientsPage --> components_ClientCard
   pages_ClientsPage --> components_ClientDetailView
   pages_ClientsPage --> components_ClientDocumentsPanel
@@ -1165,6 +1216,14 @@ graph TD
   pages_ClientsPage --> services_i18nService
   pages_ClientsPage --> services_listState
   pages_ClientsPage --> services_plantService
+  pages_CrmLeadsPage --> components_DataTable
+  pages_CrmLeadsPage --> components_Icon
+  pages_CrmLeadsPage --> components_StatusBadge
+  pages_CrmLeadsPage --> hooks_useGlobalLoading
+  pages_CrmLeadsPage --> hooks_useToast
+  pages_CrmLeadsPage --> layouts_BaseLayout
+  pages_CrmLeadsPage --> services_crmLeadService
+  pages_CrmLeadsPage --> services_i18nService
   pages_DashboardPage --> components_Icon
   pages_DashboardPage --> components_IconStatCard
   pages_DashboardPage --> components_UiState
@@ -1199,16 +1258,13 @@ graph TD
   pages_EmpresasPage --> services_dashboardService
   pages_EmpresasPage --> services_empresaService
   pages_EmpresasPage --> services_i18nService
-  pages_FaturasPage --> components_ConcessionariaInvoicesPanel
   pages_FaturasPage --> components_DataTable
   pages_FaturasPage --> components_FaturasUi
   pages_FaturasPage --> components_Icon
-  pages_FaturasPage --> components_IconStatCard
-  pages_FaturasPage --> components_Tooltip
+  pages_FaturasPage --> components_InvoiceImportButton
   pages_FaturasPage --> hooks_useGlobalLoading
   pages_FaturasPage --> hooks_useToast
   pages_FaturasPage --> layouts_BaseLayout
-  pages_FaturasPage --> pages_faturasCreateModal
   pages_FaturasPage --> pages_faturasInvoiceActions
   pages_FaturasPage --> pages_faturasInvoiceDetail
   pages_FaturasPage --> services_authService
@@ -1221,14 +1277,18 @@ graph TD
   pages_FaturasPage --> services_ucsService
   pages_FinanceiroPage --> components_DataTable
   pages_FinanceiroPage --> components_FaturasUi
-  pages_FinanceiroPage --> components_IconStatCard
-  pages_FinanceiroPage --> components_StatusBadge
+  pages_FinanceiroPage --> components_Icon
+  pages_FinanceiroPage --> components_InvoiceImportButton
+  pages_FinanceiroPage --> components_UiState
   pages_FinanceiroPage --> hooks_useGlobalLoading
   pages_FinanceiroPage --> hooks_useToast
   pages_FinanceiroPage --> layouts_BaseLayout
+  pages_FinanceiroPage --> pages_financeiroBoletoPanel
+  pages_FinanceiroPage --> services_apiClient
+  pages_FinanceiroPage --> services_authService
+  pages_FinanceiroPage --> services_billingCalculationsService
   pages_FinanceiroPage --> services_financeiroService
   pages_FinanceiroPage --> services_i18nService
-  pages_FinanceiroPage --> services_pendenciasService
   pages_ForgotPasswordPage --> components_Icon
   pages_ForgotPasswordPage --> services_i18nService
   pages_ForgotPasswordPage --> services_passwordResetService
@@ -1357,25 +1417,23 @@ graph TD
   pages_UsersPage --> services_invitationService
   pages_UsersPage --> services_listState
   pages_UsersPage --> services_userService
-  pages_faturasCreateModal --> components_FaturasUi
-  pages_faturasCreateModal --> services_billingCalculationsService
-  pages_faturasCreateModal --> services_clientsService
-  pages_faturasCreateModal --> services_faturasService
-  pages_faturasCreateModal --> services_i18nService
-  pages_faturasCreateModal --> services_ucsService
-  pages_faturasInvoiceActions --> services_apiClient
+  pages_faturasInvoiceActions --> components_FaturasUi
+  pages_faturasInvoiceActions --> components_Modal
   pages_faturasInvoiceActions --> services_billingCalculationsService
-  pages_faturasInvoiceActions --> services_faturasService
   pages_faturasInvoiceActions --> services_i18nService
   pages_faturasInvoiceDetail --> components_DetailDrawer
   pages_faturasInvoiceDetail --> components_FaturasUi
-  pages_faturasInvoiceDetail --> components_Tooltip
-  pages_faturasInvoiceDetail --> services_apiClient
   pages_faturasInvoiceDetail --> services_billingCalculationsService
   pages_faturasInvoiceDetail --> services_clientsService
   pages_faturasInvoiceDetail --> services_faturasService
   pages_faturasInvoiceDetail --> services_i18nService
   pages_faturasInvoiceDetail --> services_pendenciasService
+  pages_financeiroBoletoPanel --> components_FaturasUi
+  pages_financeiroBoletoPanel --> components_Modal
+  pages_financeiroBoletoPanel --> hooks_useToast
+  pages_financeiroBoletoPanel --> services_billingCalculationsService
+  pages_financeiroBoletoPanel --> services_faturasService
+  pages_financeiroBoletoPanel --> services_i18nService
   pages_plantsDetailView --> components_ClientDetailView
   pages_plantsDetailView --> components_DataTable
   pages_plantsDetailView --> components_Icon
@@ -1454,15 +1512,17 @@ graph TD
   pages_ucsShared --> services_i18nService
   services_agendaService --> services_apiClient
   services_agendaService --> services_pendenciasService
-  services_apiClient --> services_authService
   services_apiClient --> services_config
+  services_apiClient --> services_sessionState
   services_apiCredentialsService --> services_apiClient
   services_authService --> services_apiClient
+  services_authService --> services_sessionState
   services_billingCalculationsService --> services_apiClient
   services_billingCalculationsService --> services_faturasService
   services_billingDiagnosticsService --> services_apiClient
   services_billingRulesService --> services_apiClient
   services_clientsService --> services_apiClient
+  services_crmLeadService --> services_apiClient
   services_dashboardService --> services_apiClient
   services_dashboardService --> services_pendenciasService
   services_documentsService --> services_apiClient
@@ -1479,6 +1539,7 @@ graph TD
   services_logsService --> services_apiClient
   services_messageTemplatesService --> services_apiClient
   services_passwordResetService --> services_apiClient
+  services_pedidoPlanoService --> services_apiClient
   services_pendenciaCategoriasService --> services_apiClient
   services_pendenciasService --> services_apiClient
   services_pendenciasService --> services_i18nService
@@ -1495,6 +1556,7 @@ graph TD
   services_router --> pages_BillingRulesPage
   services_router --> pages_ChangePasswordPage
   services_router --> pages_ClientsPage
+  services_router --> pages_CrmLeadsPage
   services_router --> pages_DashboardPage
   services_router --> pages_DocumentsPage
   services_router --> pages_EmpresasPage
@@ -1514,6 +1576,7 @@ graph TD
   services_router --> pages_UsersPage
   services_router --> services_authService
   services_router --> services_settingsService
+  services_sessionState --> services_authService
   services_settingsService --> services_apiClient
   services_settingsService --> services_colorUtils
   services_settingsService --> services_themeService

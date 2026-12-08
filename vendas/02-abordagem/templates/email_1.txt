@@ -1,0 +1,15 @@
+Assunto: Quantas UCs da {{empresa}} estão sem usina hoje?
+
+{{saudacao}}
+
+Estou conversando com operações de geração distribuída no Paraná sobre {{dor}}.
+
+Não é convite para demonstração. É um diagnóstico de 20 minutos: você me conta como a operação funciona hoje e eu devolvo um retrato do que está solto e do que dá para automatizar. Se no fim fizer sentido, mostro o HUB; se não, você fica com o retrato.
+
+Faz sentido para a {{empresa}}? Responde "pode" que eu mando dois horários.
+
+{{seu_nome}}
+{{seu_cargo}} · HUB
+{{seu_whatsapp}} · {{seu_email}}
+
+Se não quiser receber outros contatos, responda "remover" e eu não escrevo mais.

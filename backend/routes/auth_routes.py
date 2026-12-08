@@ -8,6 +8,8 @@ from services.password_reset_service import redefinir_senha, solicitar_reset
 from services.user_service import register_with_code
 from utils.api_response import error_response, success_response
 from extensions import db
+import secrets
+
 from utils.auth import clear_auth_cookies, clear_platform_view_cookie, set_auth_cookies
 
 
@@ -75,9 +77,15 @@ def login():
 
     lembrar = bool(data.get('lembrar', False))
 
-    response = jsonify({'success': True, 'message': 'Login realizado.', 'data': result['user']})
+    csrf_token = secrets.token_urlsafe(32)
+    response = jsonify({
+        'success': True,
+        'message': 'Login realizado.',
+        'data': result['user'],
+        'csrfToken': csrf_token,
+    })
+    set_auth_cookies(response, result['token'], remember=lembrar, csrf_token=csrf_token)
     clear_platform_view_cookie(response)
-    set_auth_cookies(response, result['token'], remember=lembrar)
     return response
 
 
@@ -103,12 +111,14 @@ def alterar_senha():
     except ValueError as exc:
         return error_response(str(exc), 400)
 
+    csrf_token = secrets.token_urlsafe(32)
     response = jsonify({
         'success': True,
         'message': 'Senha alterada com sucesso.',
         'data': result['user'],
+        'csrfToken': csrf_token,
     })
-    set_auth_cookies(response, result['token'])
+    set_auth_cookies(response, result['token'], csrf_token=csrf_token)
     return response
 
 

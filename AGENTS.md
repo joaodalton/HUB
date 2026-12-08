@@ -95,6 +95,40 @@ Esses perfis podem ser selecionados pelo Codex como tipos de subagente.
 
 Outros orquestradores, como Hermes, devem reproduzir as mesmas responsabilidades usando seus próprios mecanismos de delegação.
 
+## Roteamento de modelos (GOAT)
+
+Aplique também quando o Hermes atuar como orquestrador. A métrica é **custo por tarefa resolvida**, não custo por token.
+
+### Perfis de execução e effort
+
+Estes são perfis de orquestração, não definições de agentes — as definições autoritativas continuam em `.claude/agents/`.
+
+| Perfil | Quando usar | Effort inicial |
+|--------|-------------|----------------|
+| Sol | tarefa bem definida, escopo pequeno ou incremental, arquitetura existente | `medium` |
+| Astra | ambiguidade, arquitetura, segurança, pagamento, webhook, migration complexa, impacto transversal | `high` |
+
+* Ajuste o effort antes de trocar de modelo. Trocar o modelo no meio da sessão recarrega o contexto e quebra o prompt cache.
+* Não use o modelo mais caro como default; reserve-o para escalonamento.
+
+### Escalonamento
+
+* Após `CHANGES_REQUIRED` ou `BLOCK`, faça **uma** retry devolvendo os findings com evidência ao implementador.
+* Se o problema foi arquivo pulado ou teste não executado → aumente o **effort** do mesmo perfil.
+* Se o agente tinha contexto completo e ainda errou → suba o **perfil** (Sol → Astra).
+* Persistindo o BLOCK após a retry, pare e solicite decisão ao usuário. Não repita correções indefinidamente.
+* Nunca aceite a própria implementação como revisão independente.
+
+### Memória de rotas
+
+* O orquestrador registre uma linha por escalonamento em `Documentos/md/history/ROUTING_LESSONS.md`: `<padrão da tarefa> → <perfil que funcionou>`.
+* Revise essas linhas periodicamente; regras desatualizadas produzem rotas erradas.
+
+### Medição
+
+* Registre em `Documentos/md/history/PROGRESS.md`, junto com a evidência da entrega: perfil escolhido, risco, effort e se houve escalonamento (custo quando disponível).
+* Acompanhe a taxa de escalonamento e os falsos passes (bugs encontrados após o merge). Se quase toda tarefa virar Astra, o roteador colapsou para o perfil caro — reavalie as regras.
+
 ## Autonomia e pontos que exigem decisão do usuário
 
 O agente pode decidir autonomamente:

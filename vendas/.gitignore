@@ -1,0 +1,6 @@
+# Dados de prospecção e contatos pessoais não entram no git.
+01-prospeccao/prospectos_enriquecidos.csv
+01-prospeccao/aneel_pr.csv
+01-prospeccao/.cache_cnpj.json
+02-abordagem/abordagens/
+02-abordagem/perfil.json
